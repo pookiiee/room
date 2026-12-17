@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fbf4ef">
+  <title>Cozy Corner ♡</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Cozy Corner home">Cozy Corner <span>♡</span></a>
+    <span class="top-note">YOUR ROOM, YOUR LITTLE WORLD</span>
+  </header>
+
+  <main class="app">
+    <section class="workspace">
+      <div class="workspace-head">
+        <div>
+          <h1>صمّمي مساحتك المفضّلة</h1>
+          <p>رتّبي، جرّبي، وخلي غرفتك تشبهك ♡</p>
+        </div>
+        <div class="view-switch" role="group" aria-label="اختيار المنظور">
+          <button id="view2d" class="switch-btn active" type="button">2D View</button>
+          <button id="view3d" class="switch-btn" type="button">3D View</button>
+        </div>
+      </div>
+
+      <div class="stage">
+        <canvas id="room2d" aria-label="مخطط الغرفة ثنائي الأبعاد"></canvas>
+        <div id="room3d" aria-label="عرض الغرفة ثلاثي الأبعاد"></div>
+        <div class="stage-empty" id="emptyHint">أضيفي أول قطعة أثاث من القائمة وابدئي تصميم غرفتك ✿</div>
+      </div>
+      <div class="stage-footer" id="interactionHint">
+        2D: اسحبي قطع الأثاث بإصبعك أو بالماوس لتحريكها. اختاري القطعة لتحديدها.
+      </div>
+    </section>
+
+    <aside class="sidebar">
+      <section class="control-section">
+        <h2>✿ ثيم الغرفة</h2>
+        <label class="sr-only" for="themeSelect">اختاري ثيم الغرفة</label>
+        <select id="themeSelect">
+          <option value="pink">Pink Dream · وردي ناعم</option>
+          <option value="vanilla">Vanilla Cozy · كريمي</option>
+          <option value="lilac">Lavender Haze · لافندر</option>
+          <option value="sage">Sage Garden · أخضر هادئ</option>
+          <option value="blue">Cloudy Day · أزرق هادئ</option>
+        </select>
+      </section>
+
+      <section class="control-section">
+        <h2>♡ أضيفي أثاث</h2>
+        <p class="small-note">اضغطي على القطعة لإضافتها إلى الغرفة</p>
+        <div class="furniture-grid">
+          <button class="furniture-btn" data-furniture="bed" type="button"><span>🛏️</span>سرير</button>
+          <button class="furniture-btn" data-furniture="desk" type="button"><span>🪑</span>مكتب</button>
+          <button class="furniture-btn" data-furniture="sofa" type="button"><span>🛋️</span>كنبة</button>
+          <button class="furniture-btn" data-furniture="wardrobe" type="button"><span>🚪</span>خزانة</button>
+          <button class="furniture-btn" data-furniture="plant" type="button"><span>🪴</span>نبتة</button>
+          <button class="furniture-btn" data-furniture="lamp" type="button"><span>💡</span>لمبة</button>
+          <button class="furniture-btn" data-furniture="rug" type="button"><span>🧸</span>سجادة</button>
+          <button class="furniture-btn" data-furniture="mirror" type="button"><span>🪞</span>مرآة</button>
+          <button class="furniture-btn" data-furniture="bookshelf" type="button"><span>📚</span>مكتبة</button>
+          <button class="furniture-btn" data-furniture="beanbag" type="button"><span>🪑</span>كرسي مريح</button>
+          <button class="furniture-btn" data-furniture="plant2" type="button"><span>🌵</span>صبار</button>
+          <button class="furniture-btn" data-furniture="nightstand" type="button"><span>🗄️</span>كومدينة</button>
+        </div>
+      </section>
+
+      <section class="control-section">
+        <h2>🎨 لون الأرضية</h2>
+        <div class="swatches" id="floorSwatches">
+          <button class="swatch selected" data-color="#e9d8cc" style="--swatch:#e9d8cc" aria-label="بيج" type="button"></button>
+          <button class="swatch" data-color="#e8cbd2" style="--swatch:#e8cbd2" aria-label="وردي" type="button"></button>
+          <button class="swatch" data-color="#d9d2e8" style="--swatch:#d9d2e8" aria-label="لافندر" type="button"></button>
+          <button class="swatch" data-color="#d5dfd1" style="--swatch:#d5dfd1" aria-label="أخضر" type="button"></button>
+          <button class="swatch" data-color="#cbdce5" style="--swatch:#cbdce5" aria-label="أزرق" type="button"></button>
+          <button class="swatch" data-color="#c9b8a8" style="--swatch:#c9b8a8" aria-label="بني" type="button"></button>
+        </div>
+      </section>
+
+      <section class="control-section">
+        <h2>✧ أدوات القطعة المحددة</h2>
+        <p id="selectionStatus" class="small-note" aria-live="polite">ما في قطعة محددة حالياً.</p>
+        <div class="tool-row">
+          <button id="rotateBtn" class="secondary-btn" type="button">↻ تدوير</button>
+          <button id="deleteBtn" class="secondary-btn danger" type="button">حذف</button>
+        </div>
+        <div class="tool-row">
+          <button id="saveBtn" class="primary-btn" type="button">حفظ التصميم ♡</button>
+          <button id="resetBtn" class="secondary-btn" type="button">إعادة ضبط</button>
+        </div>
+      </section>
+      <p class="sidebar-foot">Made with a little cozy magic ♡</p>
+    </aside>
+  </main>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
